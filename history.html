@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — VoltCalc</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-pending">
+
+  <div class="auth-loader" id="authLoader">
+    <div class="auth-loader-spinner"></div>
+    <span class="auth-loader-text">Checking your session…</span>
+  </div>
+
+  <div class="grid-backdrop"></div>
+
+  <nav class="site-nav">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-mark">⚡</span>
+      <span class="brand-name">VoltCalc</span>
+    </a>
+    <div class="nav-links">
+      <span class="user-chip" id="userChip">…</span>
+      <button class="btn-ghost small" id="logoutBtn">Log out</button>
+    </div>
+  </nav>
+
+  <nav class="tabs">
+    <a href="slab-bill.html" class="tab-btn">🧾 Slab Bill</a>
+    <a href="appliance-cost.html" class="tab-btn">🔌 Appliance Cost</a>
+    <a href="appliance-list.html" class="tab-btn">📋 Appliance List</a>
+    <a href="late-payment.html" class="tab-btn">⏰ Late Payment</a>
+    <a href="history.html" class="tab-btn active">🕘 History</a>
+  </nav>
+
+  <main class="layout single">
+    <section class="panel">
+      <h2>Saved calculations</h2>
+      <p class="auth-sub">Everything you calculate on the other pages is saved automatically to your account.</p>
+      <div id="historyList" class="history-list">
+        <p class="empty-note">Loading…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Built with HTML, CSS, JavaScript &amp; Supabase.</footer>
+
+<script type="module" src="history.js"></script>
+</body>
+</html>

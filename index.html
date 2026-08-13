@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VoltCalc — Electricity Bill Suite</title>
+
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div class="splash" id="splash">
+
+    <img
+      src="logo.svg"
+      alt="VoltCalc logo"
+      class="splash-logo"
+    >
+
+    <div class="splash-brand">
+      <span class="brand-mark">⚡</span>
+      <span class="brand-name">VoltCalc</span>
+    </div>
+
+    <div class="splash-bar">
+      <div class="splash-bar-fill"></div>
+    </div>
+
+  </div>
+
+
+  <!-- BACKGROUND -->
+  <div class="grid-backdrop"></div>
+
+
+  <!-- NAVIGATION -->
+  <nav class="site-nav">
+
+    <div class="brand">
+
+      <span class="brand-mark">⚡</span>
+
+      <span class="brand-name">
+        VoltCalc
+      </span>
+
+    </div>
+
+
+    <div class="nav-links" id="navLinks">
+
+      <a
+        href="login.html"
+        class="nav-link"
+      >
+        Log in
+      </a>
+
+      <a
+        href="signup.html"
+        class="btn-primary small"
+      >
+        Get started
+      </a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- HERO -->
+  <main class="hero">
+
+    <span class="hero-eyebrow">
+      Electricity bill suite
+    </span>
+
+    <h1 class="hero-title">
+      Estimate, track, and understand<br>
+      your electricity bill.
+    </h1>
+
+    <p class="hero-sub">
+      Four calculators in one place — slab-wise utility bills,
+      single-appliance running costs, a multi-appliance household bill,
+      and delayed-payment charges. Calculate freely and sign in only
+      when you want to save your history.
+    </p>
+
+    <div class="hero-actions">
+
+      <a
+        href="slab-bill.html"
+        class="btn-primary"
+      >
+        Start calculating
+      </a>
+
+      <a
+        href="login.html"
+        class="btn-ghost"
+      >
+        I already have an account
+      </a>
+
+    </div>
+
+  </main>
+
+
+  <!-- CALCULATOR FEATURES -->
+  <section class="feature-grid">
+
+
+    <!-- SLAB BILL -->
+
+    <a
+      href="slab-bill.html"
+      class="feature-card-link"
+    >
+
+      <article class="feature-card">
+
+        <span class="feature-icon">
+          🧾
+        </span>
+
+        <h3>
+          Slab-wise bill
+        </h3>
+
+        <p>
+          Enter meter readings and get an itemized bill —
+          energy charge, fixed charge, fuel charge, and duty,
+          calculated slab by slab.
+        </p>
+
+      </article>
+
+    </a>
+
+
+    <!-- APPLIANCE COST -->
+
+    <a
+      href="appliance-cost.html"
+      class="feature-card-link"
+    >
+
+      <article class="feature-card">
+
+        <span class="feature-icon">
+          🔌
+        </span>
+
+        <h3>
+          Appliance cost
+        </h3>
+
+        <p>
+          Pick an appliance, set wattage and daily usage,
+          and see exactly what it costs you per day,
+          month, and year.
+        </p>
+
+      </article>
+
+    </a>
+
+
+    <!-- APPLIANCE LIST -->
+
+    <a
+      href="appliance-list.html"
+      class="feature-card-link"
+    >
+
+      <article class="feature-card">
+
+        <span class="feature-icon">
+          📋
+        </span>
+
+        <h3>
+          Appliance list
+        </h3>
+
+        <p>
+          Add every appliance in your home and get one
+          combined, itemized total for the whole household.
+        </p>
+
+      </article>
+
+    </a>
+
+
+    <!-- LATE PAYMENT -->
+
+    <a
+      href="late-payment.html"
+      class="feature-card-link"
+    >
+
+      <article class="feature-card">
+
+        <span class="feature-icon">
+          ⏰
+        </span>
+
+        <h3>
+          Late payment (DPC)
+        </h3>
+
+        <p>
+          Missed a due date? Work out the delayed payment
+          charge and your new total payable.
+        </p>
+
+      </article>
+
+    </a>
+
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    Built with HTML, CSS, JavaScript &amp; Supabase.
+
+  </footer>
+
+
+  <!-- SPLASH SCRIPT -->
+
+  <script>
+
+    window.addEventListener('load', () => {
+
+      setTimeout(() => {
+
+        const splash =
+          document.getElementById('splash');
+
+        splash.classList.add('splash-hide');
+
+        setTimeout(() => {
+
+          splash.remove();
+
+        }, 500);
+
+      }, 1400);
+
+    });
+
+  </script>
+
+
+  <!-- CHECK WHETHER USER IS ALREADY LOGGED IN -->
+
+  <script type="module">
+
+    import { getCurrentUser }
+      from './auth.js';
+
+
+    const user =
+      await getCurrentUser();
+
+
+    if (user) {
+
+      document.getElementById('navLinks').innerHTML = `
+
+        <a
+          href="dashboard.html"
+          class="btn-primary small"
+        >
+          Go to dashboard
+        </a>
+
+      `;
+
+    }
+
+  </script>
+
+
+</body>
+</html>

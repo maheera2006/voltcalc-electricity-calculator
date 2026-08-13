@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Late Payment — VoltCalc</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="grid-backdrop"></div>
+
+  <nav class="site-nav">
+
+    <a href="index.html" class="brand">
+      <span class="brand-mark">⚡</span>
+      <span class="brand-name">VoltCalc</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="login.html" class="nav-link">Log in</a>
+      <a href="signup.html" class="btn-primary small">Sign up</a>
+    </div>
+
+  </nav>
+
+
+  <nav class="tabs">
+
+    <a href="slab-bill.html" class="tab-btn">
+      🧾 Slab Bill
+    </a>
+
+    <a href="appliance-cost.html" class="tab-btn">
+      🔌 Appliance Cost
+    </a>
+
+    <a href="appliance-list.html" class="tab-btn">
+      📋 Appliance List
+    </a>
+
+    <a href="late-payment.html" class="tab-btn active">
+      ⏰ Late Payment
+    </a>
+
+    <a href="history.html" class="tab-btn">
+      🕘 History
+    </a>
+
+  </nav>
+
+
+  <main class="layout">
+
+    <section class="panel input-panel">
+
+      <h2>Delayed payment charge (DPC)</h2>
+
+
+      <form id="dpc-form">
+
+        <div class="field-row">
+
+          <div class="field">
+
+            <label for="lastPaymentDate">
+              Last payment date
+            </label>
+
+            <input
+              type="date"
+              id="lastPaymentDate"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="currentDate">
+              Current date
+            </label>
+
+            <input
+              type="date"
+              id="currentDate"
+              required
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="info-readout">
+
+          <span class="info-label">
+            Days overdue
+          </span>
+
+          <span
+            class="info-value"
+            id="daysPreview"
+          >
+            0
+          </span>
+
+          <span class="info-suffix">
+            days
+          </span>
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="dpcAmount">
+            Bill amount (₹)
+          </label>
+
+          <input
+            type="number"
+            id="dpcAmount"
+            min="0"
+            step="1"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="dpcPercent">
+            DPC percentage (annual)
+          </label>
+
+          <select id="dpcPercent">
+
+            <option value="2">
+              2%
+            </option>
+
+            <option value="5">
+              5%
+            </option>
+
+            <option value="8">
+              8%
+            </option>
+
+            <option value="10" selected>
+              10%
+            </option>
+
+            <option value="12">
+              12%
+            </option>
+
+            <option value="15">
+              15%
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            type="submit"
+            class="btn-primary"
+          >
+            Calculate DPC
+          </button>
+
+          <button
+            type="reset"
+            class="btn-ghost"
+          >
+            Reset
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <section class="panel receipt-panel">
+
+      <div class="receipt">
+
+        <div class="receipt-perf"></div>
+
+        <div class="receipt-body">
+
+          <div class="receipt-head">
+
+            <span class="receipt-brand">
+              ⚡ VoltCalc Utility
+            </span>
+
+            <span
+              class="receipt-tag"
+              id="receiptTag"
+            >
+              ESTIMATE
+            </span>
+
+          </div>
+
+
+          <h3
+            class="receipt-name"
+            id="outName"
+          >
+            Nothing calculated yet
+          </h3>
+
+
+          <p
+            class="receipt-sub"
+            id="outMeta"
+          >
+            Fill the form and hit calculate
+          </p>
+
+
+          <div class="receipt-divider"></div>
+
+
+          <table
+            class="receipt-table"
+            id="breakdownTable"
+          >
+            <tbody></tbody>
+          </table>
+
+
+          <div class="receipt-divider"></div>
+
+
+          <div class="receipt-total">
+
+            <span id="totalLabel">
+              Total
+            </span>
+
+            <span
+              class="total-value"
+              id="totalValue"
+            >
+              ₹0.00
+            </span>
+
+          </div>
+
+
+          <p class="receipt-note">
+            This is an estimate for learning purposes.
+            Rates are illustrative, not an actual utility tariff.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    Built with HTML, CSS, JavaScript &amp; Supabase.
+  </footer>
+
+
+  <script
+    type="module"
+    src="late-payment.js"
+  ></script>
+
+</body>
+</html>

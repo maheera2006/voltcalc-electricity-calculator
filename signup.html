@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — VoltCalc</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+  <div class="grid-backdrop"></div>
+
+  <nav class="site-nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">⚡</span>
+      <span class="brand-name">VoltCalc</span>
+    </a>
+  </nav>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="auth-sub">Save every bill you calculate and revisit it anytime.</p>
+
+      <form id="signup-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required minlength="6" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" required minlength="6" autocomplete="new-password">
+        </div>
+
+        <p class="auth-error" id="authError"></p>
+        <p class="auth-success" id="authSuccess"></p>
+
+        <button type="submit" class="btn-primary full" id="signupBtn">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+<script type="module">
+  import { signUp, redirectIfAuthed } from './auth.js';
+  redirectIfAuthed();
+
+  const form = document.getElementById('signup-form');
+  const errorEl = document.getElementById('authError');
+  const successEl = document.getElementById('authSuccess');
+  const btn = document.getElementById('signupBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.textContent = '';
+    successEl.textContent = '';
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (password !== confirmPassword) {
+      errorEl.textContent = "Passwords don't match.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Creating account…';
+
+    const { error } = await signUp(email, password);
+
+    btn.disabled = false;
+    btn.textContent = 'Create account';
+
+    if (error) {
+      errorEl.textContent = error.message;
+      return;
+    }
+
+    successEl.textContent = 'Account created! Check your email to confirm, then log in.';
+    form.reset();
+  });
+</script>
+</body>
+</html>

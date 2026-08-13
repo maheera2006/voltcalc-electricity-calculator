@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260">
+  <!-- calculator body -->
+  <rect x="10" y="10" width="180" height="240" rx="22" fill="#1b1e29" stroke="#0c0d12" stroke-width="6"/>
+
+  <!-- screen -->
+  <rect x="30" y="32" width="140" height="54" rx="8" fill="#aeb9c7" stroke="#0c0d12" stroke-width="4"/>
+  <text x="100" y="55" text-anchor="middle" font-family="'Space Grotesk', Arial, sans-serif" font-weight="700" font-size="17" fill="#12141c">ELECTRICITY</text>
+  <text x="100" y="76" text-anchor="middle" font-family="'Space Grotesk', Arial, sans-serif" font-weight="700" font-size="17" fill="#12141c">COST</text>
+
+  <!-- lightning badge -->
+  <circle cx="100" cy="112" r="22" fill="#f4f1ea" stroke="#0c0d12" stroke-width="4"/>
+  <path d="M105 96 L88 118 L98 118 L95 132 L114 108 L103 108 Z" fill="#ffc145" stroke="#0c0d12" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- button grid -->
+  <g fill="#e4dfd2" stroke="#0c0d12" stroke-width="4">
+    <rect x="28" y="146" width="30" height="22" rx="6"/>
+    <rect x="66" y="146" width="30" height="22" rx="6"/>
+    <rect x="104" y="146" width="30" height="22" rx="6"/>
+
+    <rect x="28" y="176" width="30" height="22" rx="6"/>
+    <rect x="66" y="176" width="30" height="22" rx="6"/>
+    <rect x="104" y="176" width="30" height="22" rx="6"/>
+
+    <rect x="28" y="206" width="30" height="22" rx="6"/>
+    <rect x="66" y="206" width="30" height="22" rx="6"/>
+    <rect x="104" y="206" width="30" height="22" rx="6"/>
+  </g>
+
+  <!-- tall accent button -->
+  <rect x="142" y="146" width="28" height="82" rx="8" fill="#3e6ea5" stroke="#0c0d12" stroke-width="4"/>
+</svg>
